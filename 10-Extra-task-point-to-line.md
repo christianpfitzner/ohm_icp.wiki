@@ -34,7 +34,7 @@ With all pairs stacked, the $`{\mathbf{u}}`$ with the smallest $`\sum_i e_i^2`$ 
 
 The normal at $`{\mathbf{m}}_i`$ comes from $`{\mathbf{m}}_i`$ and its four closest neighbours in $`M`$. Shifted by their mean they scatter along the wall and hardly across it. Of their $`2\times2`$ scatter matrix $`{\mathbf{C}} = \sum {\mathbf{p}}\,' {\mathbf{p}}\,'^{\mathsf T}`$ the eigenvector to the larger eigenvalue points along the wall, the one to the smaller eigenvalue across it: the normal.
 
-> ✏️ **STUDENT Z.1** &nbsp; 📄 [`student/icp.py`, line 158](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L158) &nbsp; 💡 `python3 hint.py Z.1`
+> ✏️ **STUDENT Z.1** &nbsp; 📄 [`student/icp.py`, lines 155–158](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L155-L158) &nbsp; 💡 `python3 hint.py Z.1`
 >
 > **where** `icp.py`, `normals(M, k)`, inside the loop over the points
 >
@@ -43,8 +43,19 @@ The normal at $`{\mathbf{m}}_i`$ comes from $`{\mathbf{m}}_i`$ and its four clos
 > **write** `N[i]`, the eigenvector of $`{\mathbf{C}}`$ to the smaller eigenvalue
 >
 > **test** `python3 check.py Z.1`
+>
+> <details><summary>Placeholder Z.1 in <code>student/icp.py</code></summary>
+>
+> ```python
+> # the neighbours shifted by their mean, their 2 x 2 scatter matrix C = P'^T P'; the normal is the
+> # eigenvector of C to the smaller eigenvalue (np.linalg.eigh sorts them ascending, vectors as columns)
+> # TODO STUDENT Z.1
+> raise NotImplementedError("STUDENT Z.1")
+> ```
+>
+> </details>
 
-> ✏️ **STUDENT Z.2** &nbsp; 📄 [`student/icp.py`, line 179](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L179) &nbsp; 💡 `python3 hint.py Z.2`
+> ✏️ **STUDENT Z.2** &nbsp; 📄 [`student/icp.py`, lines 177–180](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L177-L180) &nbsp; 💡 `python3 hint.py Z.2`
 >
 > **where** `icp.py`, `best_transform_line(M, D, N)`
 >
@@ -53,6 +64,17 @@ The normal at $`{\mathbf{m}}_i`$ comes from $`{\mathbf{m}}_i`$ and its four clos
 > **write** `r` ($`N`$ numbers), `J` ($`N\times3`$) and `u` with `np.linalg.solve`. The `return se2(...)` is below your lines
 >
 > **test** `python3 check.py Z.2`
+>
+> <details><summary>Placeholder Z.2 in <code>student/icp.py</code></summary>
+>
+> ```python
+> # r (N numbers), J (N x 3), then u from J^T J u = -J^T r with np.linalg.solve
+> # TODO STUDENT Z.2
+> raise NotImplementedError("STUDENT Z.2")
+> return se2(u[0], u[1], u[2])
+> ```
+>
+> </details>
 
 First the room: `python3 student/synthetic.py --metric line --d-max 0.3`. Then the loop: one lap with the node as in *Running* (`d_max` 0.3 is the default). Fill in table 8; the row point-to-point is from [table 2](4-Task-1-two-scans-of-a-room-without-the-simulator) and [table 5](7-Task-1-pairs-that-do-not-belong).
 

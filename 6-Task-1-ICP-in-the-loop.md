@@ -16,7 +16,7 @@
 
 Now the scans of the robot. The node keeps the last matched scan as the model $`M`$. Every tenth scan (twice a second) becomes the data $`D`$: ICP maps it onto the model, the result $`{\mathbf{T}}`$ is the motion of the robot in between. Then the new scan is the model for the next match.
 
-> ✏️ **STUDENT 1.1** &nbsp; 📄 [`student/scan_odometry.py`, line 36](https://github.com/christianpfitzner/ohm_icp/blob/master/student/scan_odometry.py#L36) &nbsp; 💡 `python3 hint.py 1.1`
+> ✏️ **STUDENT 1.1** &nbsp; 📄 [`student/scan_odometry.py`, lines 33–37](https://github.com/christianpfitzner/ohm_icp/blob/master/student/scan_odometry.py#L33-L37) &nbsp; 💡 `python3 hint.py 1.1`
 >
 > **where** `scan_odometry.py`, `scan_to_points(msg)`
 >
@@ -25,10 +25,22 @@ Now the scans of the robot. The node keeps the last matched scan as the model $`
 > **write** `points`, $`N \times 2`$: $`(r_i \cos\alpha_i,\ r_i \sin\alpha_i)`$ of every beam with an echo. Drop every beam without one ([table 3](5-Task-1-the-scan-as-a-message)) and every one below `range_min`
 >
 > **test** `python3 check.py 1.1`
+>
+> <details><summary>Placeholder 1.1 in <code>student/scan_odometry.py</code></summary>
+>
+> ```python
+> # keep the beams with an echo: a range above range_min and below range_max (a beam without echo comes
+> # back as range_max); then x = r cos(angle), y = r sin(angle) of the kept beams, one point per row
+> # TODO STUDENT 1.1
+> raise NotImplementedError("STUDENT 1.1")
+> return points
+> ```
+>
+> </details>
 
 $`{\mathbf{T}}`$ maps the new scan onto the old one: it is the pose of the robot now, in the frame of the robot at the old scan. The pose at the old scan maps that frame into the hall.
 
-> ✏️ **STUDENT 1.6** &nbsp; 📄 [`student/scan_odometry.py`, line 53](https://github.com/christianpfitzner/ohm_icp/blob/master/student/scan_odometry.py#L53) &nbsp; 💡 `python3 hint.py 1.6`
+> ✏️ **STUDENT 1.6** &nbsp; 📄 [`student/scan_odometry.py`, lines 51–53](https://github.com/christianpfitzner/ohm_icp/blob/master/student/scan_odometry.py#L51-L53) &nbsp; 💡 `python3 hint.py 1.6`
 >
 > **where** `scan_odometry.py`, `next_pose(pose, T)`
 >
@@ -37,6 +49,16 @@ $`{\mathbf{T}}`$ maps the new scan onto the old one: it is the pose of the robot
 > **write** the pose at the new scan, frame of the robot now $`\to`$ `map`: one product
 >
 > **test** `python3 check.py 1.6`
+>
+> <details><summary>Placeholder 1.6 in <code>student/scan_odometry.py</code></summary>
+>
+> ```python
+> # from the previous frame into the world, after T from the new frame into the previous one
+> # TODO STUDENT 1.6
+> raise NotImplementedError("STUDENT 1.6")
+> ```
+>
+> </details>
 
 Start the node. It starts where the odometry is. Watch RViz: grey the model, amber the new scan where ICP starts, red the new scan where ICP put it, light blue the pairs. Light grey grows the map of your ICP: every matched scan, put where your ICP says the robot was. It is all you see of the hall. Let the robot drive one full lap ($`\approx 40`$ s) and take the line `lap 1` of the monitor. Fill in table 4.
 

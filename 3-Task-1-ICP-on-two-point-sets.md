@@ -36,7 +36,7 @@ First the algorithm itself, without ROS: `icp.py`, the four steps of the script.
 >
 > and as one transform $`{\mathbf{T}} = \big(\begin{smallmatrix} \cos\phi & -\sin\phi & t_x\\ \sin\phi & \cos\phi & t_y\\ 0&0&1 \end{smallmatrix}\big)`$ (4.18).
 
-> ✏️ **STUDENT 1.2** &nbsp; 📄 [`student/icp.py`, line 51](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L51) &nbsp; 💡 `python3 hint.py 1.2`
+> ✏️ **STUDENT 1.2** &nbsp; 📄 [`student/icp.py`, lines 48–52](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L48-L52) &nbsp; 💡 `python3 hint.py 1.2`
 >
 > **where** `icp.py`, `closest_points(D, M)`, step 1, brute force
 >
@@ -45,8 +45,20 @@ First the algorithm itself, without ROS: `icp.py`, the four steps of the script.
 > **write** `index`: for every row $`j`$ of `D` the row of the closest $`{\mathbf{m}}_i`$; `distance`: that distance, not squared. Both have $`N_d`$ entries
 >
 > **test** `python3 check.py 1.2`
+>
+> <details><summary>Placeholder 1.2 in <code>student/icp.py</code></summary>
+>
+> ```python
+> # the squared distance of every d_j to every m_i (sum over the last axis of diff); then per row the
+> # column of the smallest one (np.argmin), and that smallest distance itself, not squared
+> # TODO STUDENT 1.2
+> raise NotImplementedError("STUDENT 1.2")
+> return index, distance
+> ```
+>
+> </details>
 
-> ✏️ **STUDENT 1.3** &nbsp; 📄 [`student/icp.py`, line 67](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L67) &nbsp; 💡 `python3 hint.py 1.3`
+> ✏️ **STUDENT 1.3** &nbsp; 📄 [`student/icp.py`, lines 65–67](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L65-L67) &nbsp; 💡 `python3 hint.py 1.3`
 >
 > **where** `icp.py`, `best_transform(M, D)`, first block
 >
@@ -55,8 +67,18 @@ First the algorithm itself, without ROS: `icp.py`, the four steps of the script.
 > **write** `c_m` $`= {\mathbf{c}}_m`$, `c_d` $`= {\mathbf{c}}_d`$, `Mc` $`= M'`$, `Dc` $`= D'`$ of (4.5–4.8)
 >
 > **test** with 1.4: `python3 check.py 1.3`
+>
+> <details><summary>Placeholder 1.3 in <code>student/icp.py</code></summary>
+>
+> ```python
+> # the two centroids, and both sets shifted by their own centroid (eq. 4.5 to 4.8)
+> # TODO STUDENT 1.3
+> raise NotImplementedError("STUDENT 1.3")
+> ```
+>
+> </details>
 
-> ✏️ **STUDENT 1.4** &nbsp; 📄 [`student/icp.py`, line 70](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L70) &nbsp; 💡 `python3 hint.py 1.4`
+> ✏️ **STUDENT 1.4** &nbsp; 📄 [`student/icp.py`, lines 68–71](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L68-L71) &nbsp; 💡 `python3 hint.py 1.4`
 >
 > **where** `icp.py`, `best_transform(M, D)`, second block
 >
@@ -65,8 +87,19 @@ First the algorithm itself, without ROS: `icp.py`, the four steps of the script.
 > **write** `phi` $`= \phi`$ of (4.14) with `math.atan2`, `t` $`= {\mathbf{t}}`$ of (4.17). The `return se2(...)` of (4.18) is below your lines
 >
 > **test** `python3 check.py 1.4`: the exercise of the script and known motions
+>
+> <details><summary>Placeholder 1.4 in <code>student/icp.py</code></summary>
+>
+> ```python
+> # the angle from the two sums of eq. 4.14 with math.atan2; then the translation of eq. 4.17
+> # TODO STUDENT 1.4
+> raise NotImplementedError("STUDENT 1.4")
+> return se2(t[0], t[1], phi)
+> ```
+>
+> </details>
 
-> ✏️ **STUDENT 1.5** &nbsp; 📄 [`student/icp.py`, line 107](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L107) &nbsp; 💡 `python3 hint.py 1.5`
+> ✏️ **STUDENT 1.5** &nbsp; 📄 [`student/icp.py`, lines 105–107](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L105-L107) &nbsp; 💡 `python3 hint.py 1.5`
 >
 > **where** `icp.py`, `icp(M, D)`, step 3 of the loop; steps 1, 2 and 4 are given around it
 >
@@ -75,6 +108,16 @@ First the algorithm itself, without ROS: `icp.py`, the four steps of the script.
 > **write** two lines: `D_now` moved by `T_step`, then `T` with `T_step` on top of it (the note below)
 >
 > **test** `python3 check.py 1.5`
+>
+> <details><summary>Placeholder 1.5 in <code>student/icp.py</code></summary>
+>
+> ```python
+> # step 3: move D_now by T_step, and put T_step on top of T (the newest step on the left)
+> # TODO STUDENT 1.5
+> raise NotImplementedError("STUDENT 1.5")
+> ```
+>
+> </details>
 
 > The order of the product. ICP finds $`{\mathbf{T}}_1`$ in the first iteration, applies it, then finds $`{\mathbf{T}}_2`$ for the points that already moved. A point of $`D`$ ends at $`{\mathbf{T}}_2 {\mathbf{T}}_1 {\mathbf{d}}`$: the newest step stands on the *left*. After $`n`$ iterations $`{\mathbf{T}} = {\mathbf{T}}_n \cdots {\mathbf{T}}_2 {\mathbf{T}}_1`$.
 

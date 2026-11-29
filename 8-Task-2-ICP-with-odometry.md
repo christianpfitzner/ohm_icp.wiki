@@ -28,7 +28,7 @@ ICP alone starts every match at the identity, as if the robot had not moved. The
 
 `icp(M, D, T_init)` moves $`D`$ by $`{\mathbf{T}}_0`$ first and starts the product with it. The rest of ICP stays as it is.
 
-> ✏️ **STUDENT 2.1** &nbsp; 📄 [`student/scan_odometry.py`, line 70](https://github.com/christianpfitzner/ohm_icp/blob/master/student/scan_odometry.py#L70) &nbsp; 💡 `python3 hint.py 2.1`
+> ✏️ **STUDENT 2.1** &nbsp; 📄 [`student/scan_odometry.py`, lines 67–70](https://github.com/christianpfitzner/ohm_icp/blob/master/student/scan_odometry.py#L67-L70) &nbsp; 💡 `python3 hint.py 2.1`
 >
 > **where** `scan_odometry.py`, `odom_guess(odom_prev, odom_now)`
 >
@@ -37,6 +37,17 @@ ICP alone starts every match at the identity, as if the robot had not moved. The
 > **write** $`{\mathbf{T}}_\text{before}`$ from `a`, $`{\mathbf{T}}_\text{now}`$ from `b`, and $`{\mathbf{T}}_0`$ of the equation above, returned
 >
 > **test** `python3 check.py 2.1`
+>
+> <details><summary>Placeholder 2.1 in <code>student/scan_odometry.py</code></summary>
+>
+> ```python
+> # each pose as a 3 x 3 transform (se2 and yaw are given); then the pose now as the odometry saw it,
+> # seen from the pose before: the inverse of the one before, times the one now
+> # TODO STUDENT 2.1
+> raise NotImplementedError("STUDENT 2.1")
+> ```
+>
+> </details>
 
 First see what ICP alone does with larger steps: start task 1 with `every:=20`, one lap. That is half a metre and up to 36 °
 
