@@ -28,7 +28,7 @@ ICP alone starts every match at the identity, as if the robot had not moved. The
 
 `icp(M, D, T_init)` moves $`D`$ by $`{\mathbf{T}}_0`$ first and starts the product with it. The rest of ICP stays as it is.
 
-> ✏️ **STUDENT 2.1** &nbsp; 💡 `python3 hint.py 2.1`
+> ✏️ **STUDENT 2.1** &nbsp; 📄 [`student/scan_odometry.py`, line 70](https://github.com/christianpfitzner/ohm_icp/blob/master/student/scan_odometry.py#L70) &nbsp; 💡 `python3 hint.py 2.1`
 >
 > **where** `scan_odometry.py`, `odom_guess(odom_prev, odom_now)`
 >

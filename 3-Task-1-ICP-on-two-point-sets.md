@@ -29,14 +29,14 @@ First the algorithm itself, without ROS: `icp.py`, the four steps of the script.
 >
 > ```math
 > \begin{aligned}
-> \phi &= \operatorname{atan2}\Big( \sum_{i=1}^{N} \big(y'_{m,i}\, x'_{d,i} - x'_{m,i}\, y'_{d,i}\big),\; \sum_{i=1}^{N} \big(x'_{m,i}\, x'_{d,i} + y'_{m,i}\, y'_{d,i}\big) \Big) , \qquad\qquad (4.14) \\
+> \phi &= \mathrm{atan2}\Big( \sum_{i=1}^{N} \big(y'_{m,i}\, x'_{d,i} - x'_{m,i}\, y'_{d,i}\big),\; \sum_{i=1}^{N} \big(x'_{m,i}\, x'_{d,i} + y'_{m,i}\, y'_{d,i}\big) \Big) , \qquad\qquad (4.14) \\
 > {\mathbf{t}} &= {\mathbf{c}}_m - {\mathbf{R}}(\phi)\, {\mathbf{c}}_d , \qquad\qquad (4.17)
 > \end{aligned}
 > ```
 >
 > and as one transform $`{\mathbf{T}} = \big(\begin{smallmatrix} \cos\phi & -\sin\phi & t_x\\ \sin\phi & \cos\phi & t_y\\ 0&0&1 \end{smallmatrix}\big)`$ (4.18).
 
-> ✏️ **STUDENT 1.2** &nbsp; 💡 `python3 hint.py 1.2`
+> ✏️ **STUDENT 1.2** &nbsp; 📄 [`student/icp.py`, line 51](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L51) &nbsp; 💡 `python3 hint.py 1.2`
 >
 > **where** `icp.py`, `closest_points(D, M)`, step 1, brute force
 >
@@ -46,7 +46,7 @@ First the algorithm itself, without ROS: `icp.py`, the four steps of the script.
 >
 > **test** `python3 check.py 1.2`
 
-> ✏️ **STUDENT 1.3** &nbsp; 💡 `python3 hint.py 1.3`
+> ✏️ **STUDENT 1.3** &nbsp; 📄 [`student/icp.py`, line 67](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L67) &nbsp; 💡 `python3 hint.py 1.3`
 >
 > **where** `icp.py`, `best_transform(M, D)`, first block
 >
@@ -56,7 +56,7 @@ First the algorithm itself, without ROS: `icp.py`, the four steps of the script.
 >
 > **test** with 1.4: `python3 check.py 1.3`
 
-> ✏️ **STUDENT 1.4** &nbsp; 💡 `python3 hint.py 1.4`
+> ✏️ **STUDENT 1.4** &nbsp; 📄 [`student/icp.py`, line 70](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L70) &nbsp; 💡 `python3 hint.py 1.4`
 >
 > **where** `icp.py`, `best_transform(M, D)`, second block
 >
@@ -66,7 +66,7 @@ First the algorithm itself, without ROS: `icp.py`, the four steps of the script.
 >
 > **test** `python3 check.py 1.4`: the exercise of the script and known motions
 
-> ✏️ **STUDENT 1.5** &nbsp; 💡 `python3 hint.py 1.5`
+> ✏️ **STUDENT 1.5** &nbsp; 📄 [`student/icp.py`, line 107](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L107) &nbsp; 💡 `python3 hint.py 1.5`
 >
 > **where** `icp.py`, `icp(M, D)`, step 3 of the loop; steps 1, 2 and 4 are given around it
 >

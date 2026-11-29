@@ -24,7 +24,7 @@ Your ICP chains scan to scan. Each link adds a small error, and nothing ever tak
 
 > **📖 Lecture script, section 4.5, graph-based SLAM**
 >
-> The nodes of a graph are poses of the robot, the edges are constraints between two of them: from the odometry and from scan matching. An edge to a place seen long before is a *loop closure*. SLAM finds the poses that fit all edges best, $`{\mathbf{x}}^* = \operatorname{argmin}_{{\mathbf{x}}} \sum_{(i,j)} {\mathbf{e}}_{ij}{^{\mathsf{T}}} \boldsymbol\Omega_{ij} {\mathbf{e}}_{ij}`$ (4.23).
+> The nodes of a graph are poses of the robot, the edges are constraints between two of them: from the odometry and from scan matching. An edge to a place seen long before is a *loop closure*. SLAM finds the poses that fit all edges best, $`{\mathbf{x}}^* = \mathrm{argmin}_{{\mathbf{x}}} \sum_{(i,j)} {\mathbf{e}}_{ij}{^{\mathsf{T}}} \boldsymbol\Omega_{ij} {\mathbf{e}}_{ij}`$ (4.23).
 
 `slam_toolbox` is graph-based SLAM. Every 0.2 m or 9 °
 

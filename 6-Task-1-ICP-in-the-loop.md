@@ -16,7 +16,7 @@
 
 Now the scans of the robot. The node keeps the last matched scan as the model $`M`$. Every tenth scan (twice a second) becomes the data $`D`$: ICP maps it onto the model, the result $`{\mathbf{T}}`$ is the motion of the robot in between. Then the new scan is the model for the next match.
 
-> ✏️ **STUDENT 1.1** &nbsp; 💡 `python3 hint.py 1.1`
+> ✏️ **STUDENT 1.1** &nbsp; 📄 [`student/scan_odometry.py`, line 36](https://github.com/christianpfitzner/ohm_icp/blob/master/student/scan_odometry.py#L36) &nbsp; 💡 `python3 hint.py 1.1`
 >
 > **where** `scan_odometry.py`, `scan_to_points(msg)`
 >
@@ -28,7 +28,7 @@ Now the scans of the robot. The node keeps the last matched scan as the model $`
 
 $`{\mathbf{T}}`$ maps the new scan onto the old one: it is the pose of the robot now, in the frame of the robot at the old scan. The pose at the old scan maps that frame into the hall.
 
-> ✏️ **STUDENT 1.6** &nbsp; 💡 `python3 hint.py 1.6`
+> ✏️ **STUDENT 1.6** &nbsp; 📄 [`student/scan_odometry.py`, line 53](https://github.com/christianpfitzner/ohm_icp/blob/master/student/scan_odometry.py#L53) &nbsp; 💡 `python3 hint.py 1.6`
 >
 > **where** `scan_odometry.py`, `next_pose(pose, T)`
 >

@@ -34,7 +34,7 @@ With all pairs stacked, the $`{\mathbf{u}}`$ with the smallest $`\sum_i e_i^2`$ 
 
 The normal at $`{\mathbf{m}}_i`$ comes from $`{\mathbf{m}}_i`$ and its four closest neighbours in $`M`$. Shifted by their mean they scatter along the wall and hardly across it. Of their $`2\times2`$ scatter matrix $`{\mathbf{C}} = \sum {\mathbf{p}}\,' {\mathbf{p}}\,'^{\mathsf T}`$ the eigenvector to the larger eigenvalue points along the wall, the one to the smaller eigenvalue across it: the normal.
 
-> ✏️ **STUDENT Z.1** &nbsp; 💡 `python3 hint.py Z.1`
+> ✏️ **STUDENT Z.1** &nbsp; 📄 [`student/icp.py`, line 158](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L158) &nbsp; 💡 `python3 hint.py Z.1`
 >
 > **where** `icp.py`, `normals(M, k)`, inside the loop over the points
 >
@@ -44,7 +44,7 @@ The normal at $`{\mathbf{m}}_i`$ comes from $`{\mathbf{m}}_i`$ and its four clos
 >
 > **test** `python3 check.py Z.1`
 
-> ✏️ **STUDENT Z.2** &nbsp; 💡 `python3 hint.py Z.2`
+> ✏️ **STUDENT Z.2** &nbsp; 📄 [`student/icp.py`, line 179](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L179) &nbsp; 💡 `python3 hint.py Z.2`
 >
 > **where** `icp.py`, `best_transform_line(M, D, N)`
 >
