@@ -25,7 +25,6 @@ Two scans taken a moment apart see the same racks and walls, a little shifted an
 - **Task 1**: ICP alone, after Besl and McKay. Each match starts at the identity, as if the robot had not moved. First on made-up point sets and two made-up scans of a room, without ROS; then on the scans of the robot.
 - **Task 2**: ICP with the odometry: each match starts where the odometry says the robot went.
 - **Task 3**: a map. You drive the robot through the hall yourself; `slam_toolbox`, the SLAM package of ROS, builds an occupancy grid of the hall and corrects the odometry.
-- **Extra task**: point-to-line ICP, if time is left.
 
 **Table 1:** Schedule.
 
@@ -39,7 +38,6 @@ Two scans taken a moment apart see the same racks and walls, a little shifted an
 | 100–120 | [section 4](4-Task-2-ICP-with-odometry) ICP with odometry | [table 6](4-Task-2-ICP-with-odometry) is filled in |
 | 120–130 | break |   |
 | 130–180 | [section 5](5-Task-3-a-map-with-slam_toolbox) A map with `slam_toolbox` | the map is saved, [table 7](5-Task-3-a-map-with-slam_toolbox#52-mapping) is filled in |
-|   | [section 6](6-Extra-task-point-to-line) Extra task: point-to-line | if time is left |
 
 **Notation** as in the script. In the code the names are short:
 

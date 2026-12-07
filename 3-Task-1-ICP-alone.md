@@ -46,7 +46,7 @@ First the algorithm, without ROS. In `icp.py`, `icp()` runs the four steps of th
 > {\mathbf{T}} = \begin{pmatrix} \cos\phi & -\sin\phi & t_x \\ \sin\phi & \cos\phi & t_y \\ 0 & 0 & 1 \end{pmatrix} . \qquad\qquad (4.18)
 > ```
 
-> ✏️ **STUDENT 1.1** &nbsp; 📄 [`student/icp.py`, lines 48–52](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L48-L52) &nbsp; 💡 `python3 hint.py 1.1`
+> ✏️ **STUDENT 1.1** &nbsp; 📄 [`student/icp.py`, lines 42–46](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L42-L46) &nbsp; 💡 `python3 hint.py 1.1`
 >
 > **where** `icp.py`, `closest_points(D, M)`, step 1, brute force
 >
@@ -68,7 +68,7 @@ First the algorithm, without ROS. In `icp.py`, `icp()` runs the four steps of th
 >
 > </details>
 
-> ✏️ **STUDENT 1.2** &nbsp; 📄 [`student/icp.py`, lines 65–67](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L65-L67) &nbsp; 💡 `python3 hint.py 1.2`
+> ✏️ **STUDENT 1.2** &nbsp; 📄 [`student/icp.py`, lines 59–61](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L59-L61) &nbsp; 💡 `python3 hint.py 1.2`
 >
 > **where** `icp.py`, `best_transform(M, D)`, first block
 >
@@ -88,7 +88,7 @@ First the algorithm, without ROS. In `icp.py`, `icp()` runs the four steps of th
 >
 > </details>
 
-> ✏️ **STUDENT 1.3** &nbsp; 📄 [`student/icp.py`, lines 68–71](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L68-L71) &nbsp; 💡 `python3 hint.py 1.3`
+> ✏️ **STUDENT 1.3** &nbsp; 📄 [`student/icp.py`, lines 62–65](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L62-L65) &nbsp; 💡 `python3 hint.py 1.3`
 >
 > **where** `icp.py`, `best_transform(M, D)`, second block
 >
@@ -109,7 +109,7 @@ First the algorithm, without ROS. In `icp.py`, `icp()` runs the four steps of th
 >
 > </details>
 
-> ✏️ **STUDENT 1.4** &nbsp; 📄 [`student/icp.py`, lines 88–91](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L88-L91) &nbsp; 💡 `python3 hint.py 1.4`
+> ✏️ **STUDENT 1.4** &nbsp; 📄 [`student/icp.py`, lines 82–85](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L82-L85) &nbsp; 💡 `python3 hint.py 1.4`
 >
 > **where** `icp.py`, `apply_step(T_step, T, D_now)`, step 3
 >
@@ -368,7 +368,7 @@ Start the node. It starts where the odometry is. Watch RViz: grey the model, amb
 
 The new scan sees things the old one did not: the side of a rack that came into view, a wall that was out of range. Step 1 still finds a closest point for each of them, a wrong pair. Wrong pairs pull the result off. In (4.3) of the script every pair has a weight $`\omega_{i,j}`$, 1 or 0. Give the weight 0 to every pair farther apart than `d_max`.
 
-> ✏️ **STUDENT 1.7** &nbsp; 📄 [`student/icp.py`, lines 160–162](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L160-L162) &nbsp; 💡 `python3 hint.py 1.7`
+> ✏️ **STUDENT 1.7** &nbsp; 📄 [`student/icp.py`, lines 137–139](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L137-L139) &nbsp; 💡 `python3 hint.py 1.7`
 >
 > **where** `icp.py`, `pairs_kept(distance, d_max)`
 >

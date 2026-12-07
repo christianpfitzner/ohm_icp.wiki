@@ -11,4 +11,3 @@
 - [5 Task 3: a map with `slam_toolbox`](5-Task-3-a-map-with-slam_toolbox)
   - [5.1 Theory: the occupancy grid](5-Task-3-a-map-with-slam_toolbox#51-theory-the-occupancy-grid)
   - [5.2 Mapping](5-Task-3-a-map-with-slam_toolbox#52-mapping)
-- [6 Extra task: point-to-line](6-Extra-task-point-to-line)
