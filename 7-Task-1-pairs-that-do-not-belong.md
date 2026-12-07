@@ -22,7 +22,7 @@
 
 The new scan sees things the old one did not: the side of a rack that came into view, a wall that was out of range. Step 1 still finds a closest point for each of them, a wrong pair. Wrong pairs pull the result off. In (4.3) of the script every pair has a weight $`\omega_{i,j}`$, 1 or 0. Give the weight 0 to every pair farther apart than `d_max`.
 
-> ✏️ **STUDENT 1.7** &nbsp; 📄 [`student/icp.py`, lines 133–135](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L133-L135) &nbsp; 💡 `python3 hint.py 1.7`
+> ✏️ **STUDENT 1.7** &nbsp; 📄 [`student/icp.py`, lines 160–162](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L160-L162) &nbsp; 💡 `python3 hint.py 1.7`
 >
 > **where** `icp.py`, `pairs_kept(distance, d_max)`
 >

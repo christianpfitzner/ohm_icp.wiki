@@ -99,22 +99,24 @@ First the algorithm itself, without ROS: `icp.py`, the four steps of the script.
 >
 > </details>
 
-> ✏️ **STUDENT 1.5** &nbsp; 📄 [`student/icp.py`, lines 105–107](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L105-L107) &nbsp; 💡 `python3 hint.py 1.5`
+> ✏️ **STUDENT 1.5** &nbsp; 📄 [`student/icp.py`, lines 88–92](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L88-L92) &nbsp; 💡 `python3 hint.py 1.5`
 >
-> **where** `icp.py`, `icp(M, D)`, step 3 of the loop; steps 1, 2 and 4 are given around it
+> **where** `icp.py`, `apply_step(T_step, T, D_now)`, step 3. `icp()` below it is the loop of steps 1 to 4 and is given: it calls your functions of 1.2 to 1.5 in each iteration
 >
-> **given** `D_now`, the points of $`D`$ moved so far; `T`, the transform so far; `T_step`, the result of step 2 in this iteration; `transform(T, P)` moves every row of `P`
+> **given** `T_step`, the transform step 2 found in this iteration; `T`, the transform of all iterations before; `D_now`, the points of $`D`$ moved by `T`; `transform(T, P)` moves every row of `P`
 >
-> **write** two lines: `D_now` moved by `T_step`, then `T` with `T_step` on top of it (the note below)
+> **write** two lines: `D_now` moved by `T_step`; `T` with `T_step` added (the note below)
 >
 > **test** `python3 check.py 1.5`
 >
 > <details><summary>Placeholder 1.5 in <code>student/icp.py</code></summary>
 >
 > ```python
-> # step 3: move D_now by T_step, and put T_step on top of T (the newest step on the left)
+> # D_now moved by T_step (transform(T_step, D_now)); then T with T_step added: the matrix product, T_step on
+> # the left
 > # TODO STUDENT 1.5
 > raise NotImplementedError("STUDENT 1.5")
+> return T, D_now
 > ```
 >
 > </details>
