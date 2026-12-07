@@ -40,7 +40,11 @@ First the algorithm, without ROS. In `icp.py`, `icp()` runs the four steps of th
 > \end{aligned}
 > ```
 >
-> and as one transform $`{\mathbf{T}} = \big(\begin{smallmatrix} \cos\phi & -\sin\phi & t_x\\ \sin\phi & \cos\phi & t_y\\ 0&0&1 \end{smallmatrix}\big)`$ (4.18).
+> and as one transform
+>
+> ```math
+> {\mathbf{T}} = \begin{pmatrix} \cos\phi & -\sin\phi & t_x \\ \sin\phi & \cos\phi & t_y \\ 0 & 0 & 1 \end{pmatrix} . \qquad\qquad (4.18)
+> ```
 
 > ✏️ **STUDENT 1.1** &nbsp; 📄 [`student/icp.py`, lines 48–52](https://github.com/christianpfitzner/ohm_icp/blob/master/student/icp.py#L48-L52) &nbsp; 💡 `python3 hint.py 1.1`
 >
