@@ -14,7 +14,7 @@
 > ros2 run ohm_icp icp_node.py --ros-args -p task:=1 -p metric:=line
 > ```
 
-ICP alone came out some 6 % short in [table 5](7-Task-1-pairs-that-do-not-belong): each match finds a little too little motion. Two scans hit a wall at different places. The true partner of a point $`{\mathbf{d}}_i`$ is a place on the wall between two points of $`M`$, not a point of $`M`$. Point-to-point pulls $`{\mathbf{d}}_i`$ onto its closest point $`{\mathbf{m}}_i`$ and stops where every point sits on an old neighbour. Point-to-line only counts the distance of the moved point to the line through $`{\mathbf{m}}_i`$ along the wall, the line with the normal $`{\mathbf{n}}_i`$ (fig. 5). Sliding along the wall costs nothing:
+ICP alone came out some 6 % short in [table 5](3-Task-1-ICP-alone#35-pairs-that-do-not-belong): each match finds a little less motion than the robot made. Two scans hit a wall at different places. The true partner of a point $`{\mathbf{d}}_i`$ is a place on the wall between two points of $`M`$, not a point of $`M`$. Point-to-point pulls $`{\mathbf{d}}_i`$ onto its closest point $`{\mathbf{m}}_i`$ and stops where every point sits on an old neighbour. Point-to-line only counts the distance of the moved point to the line through $`{\mathbf{m}}_i`$ along the wall, the line with the normal $`{\mathbf{n}}_i`$ (fig. 5). Sliding along the wall costs nothing:
 
 ```math
 E_\text{line}({\mathbf{R}}, {\mathbf{t}}) = \sum_i \big({\mathbf{n}}_i{^{\mathsf{T}}} ({\mathbf{R}} {\mathbf{d}}_i + {\mathbf{t}} - {\mathbf{m}}_i)\big)^2 .
@@ -76,7 +76,7 @@ The normal at $`{\mathbf{m}}_i`$ comes from $`{\mathbf{m}}_i`$ and its four clos
 >
 > </details>
 
-First the room: `python3 student/synthetic.py --metric line --d-max 0.3`. Then the loop: one lap with the node as in *Running* (`d_max` 0.3 is the default). Fill in table 8; the row point-to-point is from [table 2](4-Task-1-two-scans-of-a-room-without-the-simulator) and [table 5](7-Task-1-pairs-that-do-not-belong).
+First the room: `python3 student/synthetic.py --metric line --d-max 0.3`. Then the loop: one lap with the node as in *Running* (`d_max` 0.3 is the default). Fill in table 8; the row point-to-point is from [table 2](3-Task-1-ICP-alone#32-two-scans-of-a-room-without-the-simulator) and [table 5](3-Task-1-ICP-alone#35-pairs-that-do-not-belong).
 
 **Table 8:** Point-to-point and point-to-line, both with `d_max` 0.3. Fill in.
 

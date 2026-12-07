@@ -1,8 +1,8 @@
 ⏱ 50 min
 
-Your ICP chains scan to scan. Each link adds a small error, and nothing ever takes it back. A SLAM system keeps the old scans, matches the new ones against them, notices when the robot is back in a known place, and builds a map. In this task you drive the robot through the hall yourself, and `slam_toolbox`, the standard SLAM package of ROS 2, maps it.
+Your ICP chains scan to scan. Each link adds a small error, and the errors add up. A SLAM system keeps the old scans, matches the new ones against them, notices when the robot is back in a known place, and builds a map. In this task you drive the robot through the hall yourself, and `slam_toolbox`, the standard SLAM package of ROS 2, maps it.
 
-## 9.1 Theory: the occupancy grid
+## 5.1 Theory: the occupancy grid
 
 ⏱ 10 min
 
@@ -28,7 +28,7 @@ Your ICP chains scan to scan. Each link adds a small error, and nothing ever tak
 
 `slam_toolbox` is graph-based SLAM. Every 0.2 m or 9 °
 
-of travel a scan becomes a node. Scan matching, like your ICP from the odometry in task 2, gives the edges. Back at a known place it adds a loop closure. With the optimised poses it builds the occupancy grid of 5 cm cells, (4.20), and publishes it on `/map` (`nav_msgs/msg/OccupancyGrid`). Its pose of the robot is a transform: it publishes `map` $`\to`$ `muster/odom`, the correction of the odometry ([fig. 3](#91-theory-the-occupancy-grid)).
+of travel a scan becomes a node. Scan matching, like your ICP from the odometry in task 2, gives the edges. Back at a known place it adds a loop closure. With the optimised poses it builds the occupancy grid of 5 cm cells, (4.20), and publishes it on `/map` (`nav_msgs/msg/OccupancyGrid`). Its pose of the robot is a transform: it publishes `map` $`\to`$ `muster/odom`, the correction of the odometry ([fig. 3](#51-theory-the-occupancy-grid)).
 
 <img src="images/inline1.png" alt="figure">
 
@@ -40,7 +40,7 @@ of travel a scan becomes a node. Scan matching, like your ICP from the odometry 
 > 2. Why do the cells behind a hit stay as they are? What will the map show inside a rack?
 > 3. `ros2 interface show nav_msgs/msg/OccupancyGrid`: which number in `data` is an unknown cell, a free one, an occupied one? Which entry of `data` is the cell in column $`i`$, row $`j`$?
 
-## 9.2 Mapping
+## 5.2 Mapping
 
 ⏱ 40 min
 
@@ -79,7 +79,7 @@ The simulator starts as before, but the driver does not: the robot waits for you
    It listens 5 s and writes the tree of frames to `frames_<date>.pdf`. Which frames are there? Then `ros2 topic info /tf --verbose`: which node publishes them?
 2. Open `config/slam_toolbox.yaml`. Which frames and which topic does it name? Start terminal 2 in the folder `ohm_icp`, where this file is. The map appears in RViz. Run `view_frames` and `ros2 topic info /tf --verbose` again: what is new, and who publishes it?
 3. Start terminal 3. It reads the keys while it has the focus: `i` forward, `,` back, `j` and `l` turn, `J` and `L` (with shift) sideways, `k` stop. It starts at 0.5 m/s and 1 rad/s; `z` makes both slower. You see the hall only as the map grows: drive around the racks you find, everywhere the map is still empty, and back to the start. Watch grey cells turn white and black. Do not drive into a rack: the robot stops, but its wheels turn on, and the odometry counts on.
-4. Terminal 1 prints every 10 s the error of the odometry and of `slam_toolbox` against the truth, from the start of `slam_toolbox` on, and `map` $`\to`$ `muster/odom`. After 40 m or more, fill in the upper half of [table 7](#92-mapping).
+4. Terminal 1 prints every 10 s the error of the odometry and of `slam_toolbox` against the truth, from the start of `slam_toolbox` on, and `map` $`\to`$ `muster/odom`. After 40 m or more, fill in the upper half of [table 7](#52-mapping).
 5. The map itself:
 
    ```bash
@@ -107,7 +107,7 @@ The simulator starts as before, but the driver does not: the robot waits for you
 
 - The odometry is off by 1 or 2 m, but the translation of `map` $`\to`$ `muster/odom` is several metres. Why? (Hint: around which point does the angle of this transform turn the odometry?)
 - The error of the odometry grows with every metre. Why does the one of `slam_toolbox` not?
-- Now the hall as it is, [fig. 4](#92-mapping). Compare it with `hall_map.pgm`. Which parts are grey, and why? Where did the robot of tasks 1 and 2 drive?
+- Now the hall as it is, [fig. 4](#52-mapping). Compare it with `hall_map.pgm`. Which parts are grey, and why? Where did the robot of tasks 1 and 2 drive?
 - `hall_map.yaml` has two thresholds, `occupied_thresh` and `free_thresh`: a cell above the first is black, below the second white. Which log-odds (4.19) are these?
 - What does `slam_toolbox` do that your ICP of task 2 does not?
 
@@ -130,4 +130,4 @@ The simulator starts as before, but the driver does not: the robot waits for you
 
 > **✅ Checkpoint**
 >
-> `hall_map.pgm` is saved and [table 7](#92-mapping) is filled in. Who publishes `map` $`\to`$ `muster/odom`, and what does it say? Why does the error of `slam_toolbox` stay at a few centimetres?
+> `hall_map.pgm` is saved and [table 7](#52-mapping) is filled in.

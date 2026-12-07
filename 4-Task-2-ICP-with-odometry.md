@@ -20,7 +20,7 @@
 > ros2 run ohm_icp icp_node.py --ros-args -p task:=2 -p every:=20
 > ```
 
-ICP alone starts every match at the identity, as if the robot had not moved. The odometry knows better: it measured how far the robot went and how much it turned. Start ICP there. The odometry gives two poses in its own frame, $`{\mathbf{T}}_\text{before}`$ at the old scan and $`{\mathbf{T}}_\text{now}`$. The motion in between, in the frame of the robot at the old scan:
+ICP alone starts every match at the identity, as if the robot had not moved. The odometry measured how far the robot went and how much it turned: start ICP there. The odometry gives two poses in its own frame, $`{\mathbf{T}}_\text{before}`$ at the old scan and $`{\mathbf{T}}_\text{now}`$. The motion in between, in the frame of the robot at the old scan:
 
 ```math
 {\mathbf{T}}_0 = {\mathbf{T}}_\text{before}^{-1}\, {\mathbf{T}}_\text{now} .
